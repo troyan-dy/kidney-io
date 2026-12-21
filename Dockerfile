@@ -7,7 +7,7 @@ RUN pip install poetry poetry-plugin-export
 
 COPY pyproject.toml poetry.lock /build/
 
-RUN poetry export --with-credentials --without-hashes -f requirements.txt -o requirements.txt
+RUN poetry export --without-hashes -f requirements.txt -o requirements.txt
 
 FROM python:3.14
 
@@ -22,7 +22,7 @@ ENV PYTHONFAULTHANDLER=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=on \
     PIP_DEFAULT_TIMEOUT=100
 
-RUN pip install --extra-index-url https://backend-pypi-ro:naighiejeDuiroo8viiw@nexus.zvq.me/repository/backend-pypi/simple/ -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY kidney_io /app/kidney_io
 

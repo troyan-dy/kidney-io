@@ -5,6 +5,9 @@ on:
     branches: [master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   wps:
     runs-on: ubuntu-latest
@@ -19,3 +22,5 @@ jobs:
         run: poetry install --no-interaction
       - name: wemake-python-styleguide
         run: poetry run flake8 kidney_io --select=WPS
+      - name: Run tests
+        run: poetry run pytest
